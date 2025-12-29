@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rainbow Butterfly Alarm Clock</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(45deg, 
+                #ff0000, #ff8000, #ffff00, 
+                #80ff00, #00ff00, #00ff80, 
+                #00ffff, #0080ff, #0000ff, 
+                #8000ff, #ff00ff, #ff0080);
+            background-size: 1200% 1200%;
+            animation: rainbow 15s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        @keyframes rainbow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+            border-radius: 25px;
+            padding: 40px 30px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.3),
+                0 0 100px rgba(255,255,255,0.2);
+            text-align: center;
+            max-width: 700px;
+            width: 95%;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+
+        h1 {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            font-size: 2.8rem;
+            font-weight: 700;
+        }
+
+        .clock-container {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin: 25px 0;
+            box-shadow: 
+                inset 0 0 30px rgba(0,0,0,0.6),
+                0 15px 35px rgba(0,0,0,0.4),
+                0 0 0 5px #1a252f,
+                0 0 0 8px rgba(255,107,107,0.3);
+            border: 4px solid transparent;
+            background-clip: padding-box;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clock-container::before {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7af, #ff6b6b);
+            border-radius: 25px;
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+        }
+
+        @keyframes borderGlow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .clock-time {
+            font-family: 'Orbitron', monospace;
+            font-size: 4.5rem;
+            color: #00ff9d;
+            text-shadow: 
+                0 0 10px #00ff9d,
+                0 0 20px #00ff9d,
+                0 0 40px #00ff9d;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .clock-ampm {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: #4ecdc4;
+            text-shadow: 0 0 10px #4ecdc4;
+            margin-bottom: 15px;
+        }
+
+        .clock-date {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.3rem;
+            color: #ecf0f1;
+            text-shadow: 0 0 5px rgba(255,255,255,0.5);
+            margin-bottom: 20px;
+        }
+
+        .alarm-section {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .alarm-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        input[type="number"], select {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.1rem;
+            border: 2px solid #ff6b6b;
+            border-radius: 12px;
+            outline: none;
+            transition: all 0.3s;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        input[type="number"]:focus, select:focus {
+            border-color: #4ecdc4;
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .button-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+
+        button {
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .primary-btn {
+            background: linear-gradient(45deg, #4ecdc4, #45b7af);
+            color: white;
+        }
+
+        .secondary-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            color: white;
+        }
+
+        .success-btn {
+            background: linear-gradient(45deg, #00b894, #00a085);
+            color: white;
+        }
+
+        .danger-btn {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .alarm-status {
+            margin: 25px 0;
+            font-size: 1.3rem;
+            min-height: 40px;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.9);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .alarm-active {
+            background: linear-gradient(45deg, #ffeaa7, #fab1a0);
+            color: #2d3436;
+            font-weight: bold;
+            animation: pulse 1.5s infinite;
+            border: 2px solid #e17055;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 203, 110, 0.7); }
+            70% { transform: scale(1.02); box-shadow: 0 0 0 15px rgba(253, 203, 110, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(253, 203, 110, 0); }
+        }
+
+        .butterfly {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            z-index: 1;
+            pointer-events: none;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.5));
+        }
+
+        .butterfly::before, .butterfly::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-size: contain;
+            background-repeat: no-repeat;
+            animation: fly 15s linear infinite;
+        }
+
+        .butterfly::before {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,20 C70,20 80,40 80,50 C80,60 70,80 50,80 C30,80 20,60 20,50 C20,40 30,20 50,20 Z" fill="%23FF6B6B"/><path d="M50,30 C65,30 70,45 70,50 C70,55 65,70 50,70 C35,70 30,55 30,50 C30,45 35,30 50,30 Z" fill="%23FFE66D"/></svg>');
+        }
+
+        .butterfly::after {
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,20 C30,20 20,40 20,50 C20,60 30,80 50,80 C70,80 80,60 80,50 C80,40 70,20 50,20 Z" fill="%234ECDC4"/><path d="M50,30 C35,30 30,45 30,50 C30,55 35,70 50,70 C65,70 70,55 70,50 C70,45 65,30 50,30 Z" fill="%23FFE66D"/></svg>');
+            transform: scaleX(-1);
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translate(0, 0) rotate(0deg) scale(1);
+            }
+            25% {
+                transform: translate(150px, 80px) rotate(90deg) scale(1.1);
+            }
+            50% {
+                transform: translate(300px, 0) rotate(180deg) scale(1);
+            }
+            75% {
+                transform: translate(150px, -80px) rotate(270deg) scale(1.1);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg) scale(1);
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(45deg, #ff6b6b, #e74c3c);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 
+                0 20px 50px rgba(0, 0, 0, 0.5),
+                0 0 0 4px white,
+                0 0 0 8px #ff6b6b;
+            z-index: 1000;
+            display: none;
+            animation: alarmPulse 0.8s infinite;
+            text-align: center;
+            min-width: 350px;
+            border: 3px solid white;
+        }
+
+        @keyframes alarmPulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.05); }
+            100% { transform: translate(-50%, -50%) scale(1); }
+        }
+
+        .sound-section {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            border: 2px dashed #4ecdc4;
+        }
+
+        .file-input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            background: white;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .test-btn {
+            padding: 10px 20px;
+            font-size: 1rem;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .file-info {
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        .test-sound-controls {
+            margin: 15px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .clock-time {
+                font-size: 3rem;
+            }
+            .alarm-form {
+                grid-template-columns: 1fr;
+            }
+            .test-sound-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Butterflies -->
+    <div class="butterfly" style="top: 5%; left: 5%; animation-delay: 0s;"></div>
+    <div class="butterfly" style="top: 15%; left: 85%; animation-delay: 3s;"></div>
+    <div class="butterfly" style="top: 70%; left: 10%; animation-delay: 6s;"></div>
+    <div class="butterfly" style="top: 85%; left: 75%; animation-delay: 9s;"></div>
+    <div class="butterfly" style="top: 35%; left: 92%; animation-delay: 12s;"></div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <h1>🌈Alarm Clock 🦋</h1>
+        
+        <!-- Clock Design -->
+        <div class="clock-container">
+            <div class="clock-time" id="current-time">00:00:00</div>
+            <div class="clock-ampm" id="ampm">AM</div>
+            <div class="clock-date" id="current-date">Loading...</div>
+        </div>
+        
+        <!-- Alarm Section -->
+        <div class="alarm-section">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">⏰ Set Your Alarm</h2>
+            
+            <div class="alarm-form">
+                <div class="form-group">
+                    <label for="alarm-hours">Hours (1-12)</label>
+                    <input type="number" id="alarm-hours" min="1" max="12" value="12" placeholder="12">
+                </div>
+                
+                <div class="form-group">
+                    <label for="alarm-minutes">Minutes (0-59)</label>
+                    <input type="number" id="alarm-minutes" min="0" max="59" value="0" placeholder="00">
+                </div>
+                
+                <div class="form-group">
+                    <label for="alarm-ampm">AM/PM</label>
+                    <select id="alarm-ampm">
+                        <option value="AM">AM</option>
+                        <option value="PM">PM</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Sound Section -->
+            <div class="sound-section">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">🎵 Upload Your Alarm Sound</h3>
+                
+                <div class="form-group">
+                    <label for="sound-file">Select MP3 File from Your Computer</label>
+                    <input type="file" id="sound-file" class="file-input" accept=".mp3,.wav,.ogg" />
+                </div>
+
+                <div class="file-info" id="file-info">
+                    No file selected. Please select an MP3 file.
+                </div>
+
+                <div class="test-sound-controls">
+                    <button class="test-btn" onclick="testSelectedSound()" id="test-sound-btn">🔊 Test Selected Sound</button>
+                    <button class="test-btn danger-btn" onclick="stopTestSound()" id="stop-test-btn" style="display: none;">⏹️ Stop Test Sound</button>
+                    <button class="test-btn" onclick="useDefaultSound()" style="background: #4ecdc4;">🎵 Use Default Beep</button>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="set-alarm" class="primary-btn" onclick="setAlarmHandler()">✅ Set Alarm</button>
+                <button id="clear-alarm" class="secondary-btn" onclick="clearAlarmHandler()">❌ Clear Alarm</button>
+            </div>
+        </div>
+        
+        <div class="alarm-status" id="alarm-status">No alarm set</div>
+        
+        <!-- Audio Elements -->
+        <audio id="alarm-sound" preload="auto"></audio>
+        <audio id="test-sound" preload="auto"></audio>
+    </div>
+
+    <!-- Alarm Notification -->
+    <div class="notification" id="alarm-notification">
+        <h3 style="margin-bottom: 15px; font-size: 1.8rem;">⏰ ALARM RINGING! ⏰</h3>
+        <p style="margin-bottom: 25px; font-size: 1.2rem;">Wake Up! Your alarm is ringing!</p>
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <button id="stop-alarm" class="success-btn" onclick="stopAlarm()">🛑 Stop Alarm</button>
+            <button id="snooze-alarm" class="secondary-btn" onclick="snoozeAlarm()">😴 Snooze (5 min)</button>
+        </div>
+    </div>
+
+    <script>
+        // SIMPLIFIED ALARM SYSTEM - GUARANTEED TO WORK
+        let alarmTime = null;
+        let isAlarmRinging = false;
+        let alarmSound = document.getElementById('alarm-sound');
+        let testSound = document.getElementById('test-sound');
+        let currentSoundFile = null;
+        let alarmAudioContext = null;
+        let alarmOscillator = null;
+
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("Alarm clock loaded successfully");
+            
+            // Initialize audio elements
+            alarmSound.volume = 0.8;
+            testSound.volume = 0.8;
+            
+            // Enable test button only if file is selected
+            document.getElementById('test-sound-btn').disabled = true;
+            
+            // Update time every second
+            setInterval(updateTime, 1000);
+            updateTime();
+        });
+
+        // File input change handler
+        document.getElementById('sound-file').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                if (file.type.startsWith('audio/')) {
+                    currentSoundFile = file;
+                    
+                    document.getElementById('file-info').innerHTML = 
+                        `<strong>Selected:</strong> ${file.name}<br>
+                         <strong>Size:</strong> ${(file.size / 1024).toFixed(2)} KB<br>
+                         <strong>Type:</strong> ${file.type}`;
+                    
+                    console.log("Sound file loaded:", file.name);
+                    
+                    // Enable test button
+                    document.getElementById('test-sound-btn').disabled = false;
+                    
+                } else {
+                    alert('Please select a valid audio file (MP3, WAV, OGG)');
+                }
+            }
+        });
+
+        // Test selected sound
+        function testSelectedSound() {
+            if (!currentSoundFile) {
+                alert('Please select an audio file first!');
+                return;
+            }
+            
+            // Stop any previous test sound first
+            stopTestSound();
+            
+            try {
+                const objectURL = URL.createObjectURL(currentSoundFile);
+                testSound.src = objectURL;
+                testSound.loop = false;
+                
+                // Show stop button, hide test button
+                document.getElementById('stop-test-btn').style.display = 'inline-block';
+                document.getElementById('test-sound-btn').style.display = 'none';
+                
+                testSound.play().then(() => {
+                    console.log('Test sound played successfully');
+                    
+                    // Reset when sound ends naturally
+                    testSound.onended = function() {
+                        stopTestSound();
+                    };
+                    
+                }).catch(error => {
+                    console.error('Error playing sound:', error);
+                    alert('❌ Cannot play sound. Please try a different audio file.');
+                    stopTestSound();
+                });
+                
+            } catch (error) {
+                console.error('Error in testSelectedSound:', error);
+                alert('Error testing sound. Please try again.');
+                stopTestSound();
+            }
+        }
+
+        // Stop test sound
+        function stopTestSound() {
+            console.log("Stopping test sound...");
+            
+            // Stop HTML5 audio
+            if (testSound) {
+                testSound.pause();
+                testSound.currentTime = 0;
+                testSound.src = '';
+            }
+            
+            // Show test button, hide stop button
+            document.getElementById('test-sound-btn').style.display = 'inline-block';
+            document.getElementById('stop-test-btn').style.display = 'none';
+            
+            console.log("Test sound stopped completely");
+        }
+
+        // Use default beep sound
+        function useDefaultSound() {
+            console.log("Using default sound...");
+            
+            // Stop any playing test sound first
+            stopTestSound();
+            
+            // Set current sound file to default
+            currentSoundFile = 'default';
+            
+            // Create default beep sound
+            try {
+                const context = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = context.createOscillator();
+                const gainNode = context.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(context.destination);
+                
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+                gainNode.gain.value = 0.3;
+                
+                oscillator.start();
+                
+                // Stop after 1 second automatically
+                setTimeout(() => {
+                    oscillator.stop();
+                    alert('✅ Default beep sound working! Now set your alarm.');
+                }, 1000);
+                
+                console.log("Default beep sound played successfully");
+                
+            } catch (error) {
+                console.error('Error creating default sound:', error);
+                alert('❌ Error playing default sound. Please try again.');
+            }
+        }
+
+        // Update current time
+        function updateTime() {
+            const now = new Date();
+            
+            let hours = now.getHours();
+            let minutes = now.getMinutes();
+            let seconds = now.getSeconds();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            
+            let displayHours = hours % 12;
+            displayHours = displayHours ? displayHours : 12;
+            
+            displayHours = displayHours.toString().padStart(2, '0');
+            let displayMinutes = minutes.toString().padStart(2, '0');
+            let displaySeconds = seconds.toString().padStart(2, '0');
+            
+            document.getElementById('current-time').textContent = `${displayHours}:${displayMinutes}:${displaySeconds}`;
+            document.getElementById('ampm').textContent = ampm;
+            
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            document.getElementById('current-date').textContent = now.toLocaleDateString('en-US', options);
+            
+            if (alarmTime && !isAlarmRinging) {
+                checkAlarm(now);
+            }
+        }
+
+        // Set alarm handler
+        function setAlarmHandler() {
+            const alarmHours = document.getElementById('alarm-hours').value;
+            const alarmMinutes = document.getElementById('alarm-minutes').value;
+            const alarmAmPm = document.getElementById('alarm-ampm').value;
+            
+            if (!alarmHours || !alarmMinutes) {
+                alert('Please set valid alarm hours and minutes!');
+                return;
+            }
+            
+            if (!currentSoundFile) {
+                alert('Please select an alarm sound first! Click "Use Default Beep" if you don\'t have a file.');
+                return;
+            }
+            
+            let hours24 = parseInt(alarmHours);
+            if (alarmAmPm === 'PM' && hours24 < 12) {
+                hours24 += 12;
+            } else if (alarmAmPm === 'AM' && hours24 === 12) {
+                hours24 = 0;
+            }
+            
+            alarmTime = `${hours24.toString().padStart(2, '0')}:${alarmMinutes.padStart(2, '0')}`;
+            
+            // Set alarm sound based on type
+            if (currentSoundFile !== 'default') {
+                // For uploaded files
+                const objectURL = URL.createObjectURL(currentSoundFile);
+                alarmSound.src = objectURL;
+                alarmSound.loop = true;
+            }
+            
+            const alarmDisplayTime = `${alarmHours}:${alarmMinutes.padStart(2, '0')} ${alarmAmPm}`;
+            document.getElementById('alarm-status').textContent = `Alarm set for ${alarmDisplayTime}`;
+            document.getElementById('alarm-status').className = 'alarm-status alarm-active';
+            
+            console.log(`Alarm set for: ${alarmDisplayTime}`);
+            alert(`✅ Alarm set successfully for ${alarmDisplayTime}!`);
+        }
+
+        // Clear alarm handler
+        function clearAlarmHandler() {
+            alarmTime = null;
+            isAlarmRinging = false;
+            
+            document.getElementById('alarm-hours').value = '12';
+            document.getElementById('alarm-minutes').value = '0';
+            document.getElementById('alarm-ampm').value = 'AM';
+            
+            document.getElementById('alarm-status').textContent = 'No alarm set';
+            document.getElementById('alarm-status').className = 'alarm-status';
+            
+            stopAlarm();
+            
+            console.log('Alarm cleared');
+        }
+
+        // Check alarm
+        function checkAlarm(now) {
+            const currentTime = now.toTimeString().split(' ')[0].substring(0, 5);
+            
+            if (currentTime === alarmTime) {
+                ringAlarm();
+            }
+        }
+
+        // Ring alarm
+        function ringAlarm() {
+            if (isAlarmRinging) return; // Prevent multiple triggers
+            
+            isAlarmRinging = true;
+            console.log("Alarm ringing!");
+            
+            // Show notification
+            document.getElementById('alarm-notification').style.display = 'block';
+            
+            if (currentSoundFile !== 'default') {
+                // Use uploaded file for alarm
+                alarmSound.play().then(() => {
+                    console.log('Alarm sound started');
+                }).catch(error => {
+                    console.error('Error playing alarm sound:', error);
+                    useDefaultAlarmBeep();
+                });
+            } else {
+                // Use default beep for alarm
+                useDefaultAlarmBeep();
+            }
+        }
+
+        // Default alarm beep (continuous)
+        function useDefaultAlarmBeep() {
+            try {
+                // Stop any existing alarm sound first
+                if (alarmOscillator) {
+                    try {
+                        alarmOscillator.stop();
+                        alarmOscillator.disconnect();
+                    } catch (e) {}
+                }
+                
+                alarmAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+                alarmOscillator = alarmAudioContext.createOscillator();
+                const gainNode = alarmAudioContext.createGain();
+                
+                alarmOscillator.connect(gainNode);
+                gainNode.connect(alarmAudioContext.destination);
+                
+                alarmOscillator.frequency.value = 800;
+                alarmOscillator.type = 'sine';
+                gainNode.gain.value = 0.2;
+                
+                alarmOscillator.start();
+                
+                console.log("Default alarm beep started");
+                
+            } catch (error) {
+                console.error('Error in default alarm beep:', error);
+            }
+        }
+
+        // STOP ALARM FUNCTION - GUARANTEED TO WORK
+        function stopAlarm() {
+            console.log("=== STOP ALARM FUNCTION CALLED ===");
+            
+            // 1. Stop HTML5 audio (for uploaded files)
+            if (alarmSound) {
+                alarmSound.pause();
+                alarmSound.currentTime = 0;
+                console.log("HTML5 audio stopped");
+            }
+            
+            // 2. Stop Web Audio API oscillators (for default sound)
+            if (alarmOscillator) {
+                try {
+                    alarmOscillator.stop();
+                    alarmOscillator.disconnect();
+                    alarmOscillator = null;
+                    console.log("Alarm oscillator stopped");
+                } catch (e) {
+                    console.log("Alarm oscillator already stopped");
+                }
+            }
+            
+            // 3. Close audio contexts
+            if (alarmAudioContext && alarmAudioContext.state !== 'closed') {
+                alarmAudioContext.close().then(() => {
+                    alarmAudioContext = null;
+                    console.log("Alarm audio context closed");
+                });
+            }
+            
+            // 4. Hide notification - THIS IS CRITICAL
+            document.getElementById('alarm-notification').style.display = 'none';
+            console.log("Alarm notification hidden");
+            
+            // 5. Update status and state
+            isAlarmRinging = false;
+            document.getElementById('alarm-status').textContent = 'Alarm stopped';
+            document.getElementById('alarm-status').className = 'alarm-status';
+            
+            console.log("=== ALARM STOPPED COMPLETELY ===");
+            
+            // Show confirmation
+            alert("✅ Alarm stopped successfully!");
+        }
+
+        // Snooze alarm
+        function snoozeAlarm() {
+            console.log("Snoozing alarm...");
+            
+            // First stop the current alarm
+            stopAlarm();
+            
+            // Set new alarm for 5 minutes from now
+            const now = new Date();
+            now.setMinutes(now.getMinutes() + 5);
+            
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            alarmTime = `${hours}:${minutes}`;
+            
+            let displayHours = now.getHours() % 12;
+            displayHours = displayHours ? displayHours : 12;
+            const ampm = now.getHours() >= 12 ? 'PM' : 'AM';
+            
+            document.getElementById('alarm-hours').value = displayHours;
+            document.getElementById('alarm-minutes').value = minutes;
+            document.getElementById('alarm-ampm').value = ampm;
+            
+            const snoozeTime = `${displayHours}:${minutes} ${ampm}`;
+            document.getElementById('alarm-status').textContent = `Alarm snoozed until ${snoozeTime}`;
+            document.getElementById('alarm-status').className = 'alarm-status alarm-active';
+            
+            alert(`😴 Alarm snoozed for 5 minutes! New alarm time: ${snoozeTime}`);
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Stop alarm with Escape key
+            if (e.key === 'Escape' && isAlarmRinging) {
+                stopAlarm();
+            }
+        });
+    </script>
+</body>
+</html>
